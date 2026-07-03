@@ -1,0 +1,11 @@
+<div class="scroll-container">
+  <div class="scroll-card" *ngFor="let pelicula of peliculas" (click)="verDetalle(pelicula.id)">
+    <img [src]="pelicula.poster_path | imagen" class="poster-img" alt="{{ pelicula.title }}" />
+    <div class="card-overlay" *ngIf="pelicula.title">
+      <span class="rating">
+        <ion-icon name="star"></ion-icon>
+        {{ pelicula.vote_average | number:'1.1-1' }}
+      </span>
+    </div>
+  </div>
+</div>

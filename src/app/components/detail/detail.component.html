@@ -1,0 +1,75 @@
+<ion-content *ngIf="pelicula">
+  <!-- Poster/Backdrop Header -->
+  <div class="header-container">
+    <img [src]="pelicula.backdrop_path | imagen" class="backdrop-img" alt="{{ pelicula.title }}" />
+    
+    <div class="overlay-buttons">
+      <ion-button fill="clear" (click)="regresar()" class="back-btn">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+      <ion-button fill="clear" (click)="favorito()" class="fav-btn">
+        <ion-icon slot="icon-only" [name]="estrellaIcon"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Movie Content -->
+  <ion-grid fixed class="movie-grid">
+    <ion-row>
+      <!-- Poster Column -->
+      <ion-col size="12" size-md="4" class="poster-col ion-text-center">
+        <img [src]="pelicula.poster_path | imagen" class="poster-img shadow" alt="{{ pelicula.title }}" />
+      </ion-col>
+      
+      <!-- Info Column -->
+      <ion-col size="12" size-md="8" class="info-col">
+        <div class="title-container">
+          <h1>{{ pelicula.title }}</h1>
+          <p class="tagline" *ngIf="pelicula.tagline">"{{ pelicula.tagline }}"</p>
+        </div>
+
+        <div class="metadata">
+          <span class="rating-badge">
+            <ion-icon name="star" color="warning"></ion-icon>
+            {{ pelicula.vote_average | number:'1.1-1' }}
+          </span>
+          <span class="year-badge">
+            {{ pelicula.release_date | date:'yyyy' }}
+          </span>
+          <span class="runtime-badge" *ngIf="pelicula.runtime">
+            <ion-icon name="time-outline"></ion-icon>
+            {{ pelicula.runtime }} min
+          </span>
+        </div>
+
+        <div class="genres-container">
+          <ion-chip *ngFor="let genero of pelicula.genres" color="primary" mode="ios">
+            <ion-label>{{ genero.name }}</ion-label>
+          </ion-chip>
+        </div>
+
+        <div class="synopsis">
+          <h3>Sinopsis</h3>
+          <p>{{ pelicula.overview || 'No hay sinopsis disponible para esta película.' }}</p>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!-- Cast Section -->
+  <div class="cast-section" *ngIf="actores.length > 0">
+    <h3 class="section-title ion-padding-horizontal">Reparto</h3>
+    
+    <div class="cast-scroll-container">
+      <div class="actor-card" *ngFor="let actor of actores">
+        <div class="avatar-container">
+          <img [src]="actor.profile_path | imagen" alt="{{ actor.name }}" />
+        </div>
+        <div class="actor-info">
+          <span class="actor-name">{{ actor.name }}</span>
+          <span class="actor-character">{{ actor.character }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

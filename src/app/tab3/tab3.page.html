@@ -1,0 +1,22 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar color="dark">
+    <ion-title>Favoritos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content color="dark">
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="peliculas.length === 0">
+    <ion-icon name="heart-dislike-outline"></ion-icon>
+    <h3>No tienes favoritos</h3>
+    <p>Agrega películas a tus favoritos desde su ficha de detalles para verlas aquí.</p>
+  </div>
+
+  <!-- Favorites Grouped by Genre -->
+  <div class="favorites-container" *ngIf="peliculas.length > 0">
+    <div class="genre-group" *ngFor="let item of favoritosPorGenero">
+      <h2 class="genre-title ion-padding-horizontal">{{ item.genero }}</h2>
+      <app-slideshow-poster [peliculas]="item.pelis"></app-slideshow-poster>
+    </div>
+  </div>
+</ion-content>

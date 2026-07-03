@@ -1,0 +1,26 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar color="dark">
+    <ion-title>PelisApp</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content color="dark">
+  <div class="content-wrapper">
+    <!-- En Cartelera Section -->
+    <div class="section-container" *ngIf="peliculasRecientes.length > 0">
+      <h2 class="section-title ion-padding-horizontal">En Cartelera</h2>
+      <app-slideshow-backdrop [peliculas]="peliculasRecientes"></app-slideshow-backdrop>
+    </div>
+
+    <!-- Spinner for Cartelera -->
+    <div class="spinner-container" *ngIf="peliculasRecientes.length === 0">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+    </div>
+
+    <!-- Populares Section -->
+    <div class="section-container" *ngIf="populares.length > 0">
+      <h2 class="section-title ion-padding-horizontal">Populares</h2>
+      <app-slideshow-pares [peliculas]="populares" (cargarMas)="cargarMas()"></app-slideshow-pares>
+    </div>
+  </div>
+</ion-content>

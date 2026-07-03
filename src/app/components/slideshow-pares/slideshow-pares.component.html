@@ -1,0 +1,5 @@
+<div class="scroll-container" (scroll)="onScroll($event)">
+  <div class="scroll-card" *ngFor="let pelicula of peliculas" (click)="verDetalle(pelicula.id)">
+    <img [src]="pelicula.poster_path | imagen" class="poster-img" alt="{{ pelicula.title }}" />
+  </div>
+</div>

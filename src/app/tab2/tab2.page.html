@@ -1,0 +1,50 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar color="dark">
+    <ion-title>Buscador</ion-title>
+  </ion-toolbar>
+  <ion-toolbar color="dark">
+    <ion-searchbar 
+      placeholder="Buscar película..." 
+      animated 
+      debounce="700" 
+      [value]="buscarTexto" 
+      (ionInput)="buscar($event)">
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content color="dark">
+  <!-- Spinner -->
+  <div class="spinner-container" *ngIf="buscando">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+  </div>
+
+  <!-- Suggestions / Ideas -->
+  <div class="suggestions-container" *ngIf="peliculas.length === 0 && !buscando">
+    <h3 class="section-title ion-padding-horizontal">Sugerencias</h3>
+    <div class="chips-container ion-padding-horizontal">
+      <ion-chip (click)="buscarSugerencia(idea)" color="primary" mode="ios" class="suggestion-chip" *ngFor="let idea of ideas">
+        <ion-label>{{ idea }}</ion-label>
+      </ion-chip>
+    </div>
+  </div>
+
+  <!-- Results Grid -->
+  <div class="results-container" *ngIf="peliculas.length > 0 && !buscando">
+    <ion-grid fixed>
+      <ion-row>
+        <ion-col size="4" size-sm="3" size-md="2" *ngFor="let pelicula of peliculas">
+          <ion-card class="result-card" (click)="verDetalle(pelicula.id)">
+            <img [src]="pelicula.poster_path | imagen" class="poster-img" alt="{{ pelicula.title }}" />
+            <div class="card-title-overlay">
+              <span class="rating">
+                <ion-icon name="star"></ion-icon>
+                {{ pelicula.vote_average | number:'1.1-1' }}
+              </span>
+            </div>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+</ion-content>
